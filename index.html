@@ -188,7 +188,7 @@
       </div>
     </div>
   </section>
-  <p style="text-align:center;color:#bbb;font-size:12px;margin-top:20px">v3 · 11/16</p>
+  <p style="text-align:center;color:#bbb;font-size:12px;margin-top:20px">v4 · 12/2</p>
 </main>
 
 <script>
@@ -404,7 +404,13 @@ function startRec() {
       }
     };
     rec.onerror = e => {
-      if (e.error === "not-allowed") { wantListen = false; alertBox("Microphone blocked. Click the icon at the left of the address bar and allow the microphone."); }
+      const msg = {
+        "not-allowed": "Microphone blocked. Click the icon at the left of the address bar and allow the microphone.",
+        "service-not-allowed": "Speech recognition is turned off on this computer (school setting). Please tell your teacher. [service-not-allowed]",
+        "network": "Can't reach the speech service. The school network may be blocking it. Please tell your teacher. [network]",
+        "audio-capture": "No microphone found. Check that your microphone or headset is plugged in. [audio-capture]"
+      }[e.error];
+      if (msg) { wantListen = false; alertBox(msg); }
     };
     rec.onend = () => {
       listening = false; setMicUI();
